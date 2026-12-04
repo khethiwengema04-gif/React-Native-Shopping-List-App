@@ -14,14 +14,4 @@ export const saveShoppingItems = async (items: ShoppingItem[]) => {
     }
 };
 
-// Load shopping items
-export const loadShoppingItems = async (): Promise<ShoppingItem[]> => {
-    try {
-        const data = await AsyncStorage.getItem(SHOPPING_KEY);
 
-        return data ? JSON.parse(data) : [];
-    } catch (error) {
-        console.log('Error loading shopping items:', error);
-        return [];
-    }
-};
