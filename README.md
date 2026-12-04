@@ -1,3 +1,6 @@
+<img src="https://socialify.git.ci/khethiwengema04-gif/React-Native-Shopping-List-App/image?language=1&owner=1&name=1&stargazers=1&theme=Light" alt="React-Native-Shopping-List-App" width="640" height="320" />
+
+
 # Welcome to your Expo app 👋
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
