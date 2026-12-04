@@ -2,10 +2,12 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { RootState, AppDispatch } from '../redux/store';
+import { setItems } from '../redux/shoppingSlice';
 import {
-    saveShoppingItems
+    loadShoppingItems,
+    saveShoppingItems,
 } from '../redux/storage';
-import { AppDispatch, RootState } from '../redux/store';
 
 export default function ShoppingPersistence() {
     const dispatch = useDispatch<AppDispatch>();
@@ -18,15 +20,15 @@ export default function ShoppingPersistence() {
         (state: RootState) => state.shopping.isLoaded
     );
 
-
-    // Save items whenever the list changes
+    // Load saved items when the app opens
     useEffect(() => {
-        if (isLoaded) {
-            saveShoppingItems(items).catch(error => {
-                console.log('Could not save shopping list:', error);
-            });
-        }
-    }, [items, isLoaded]);
+        const loadItems = async () => {
+            const savedItems = await loadShoppingItems();
+            dispatch(setItems(savedItems));
+        };
 
-    return null;
+        loadItems();
+    }, [dispatch]);
+
+
 }
