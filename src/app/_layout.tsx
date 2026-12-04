@@ -6,7 +6,6 @@ import { Provider } from 'react-redux';
 
 import ShoppingPersistence from '@/components/ShoppingPersistence';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
 import { store } from '../redux/store';
 
 SplashScreen.preventAutoHideAsync();
@@ -28,7 +27,6 @@ export default function TabLayout() {
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
         <ShoppingPersistence />
         <AnimatedSplashOverlay />
-        <AppTabs />
       </ThemeProvider>
     </Provider>
   );
