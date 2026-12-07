@@ -101,4 +101,23 @@ export default function HomeScreen() {
     Alert.alert('Success', 'Item updated successfully!');
   };
 
-// Delete an item
+  // Delete an item
+  const handleDelete = (id: string) => {
+    Alert.alert(
+      'Delete Item',
+      'Are you sure you want to delete this item?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () => {
+            dispatch(deleteItem(id));
+            Alert.alert('Deleted', 'Item removed from your list.');
+          },
+        },
+      ]
+    );
+  };
+
+// Display each shopping item
