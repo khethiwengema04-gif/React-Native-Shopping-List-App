@@ -425,5 +425,14 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     gap: 10,
   },
-
+  cancelButton: {
+    backgroundColor: '#888',
+    padding: 12,
+    borderRadius: 8,
+  },
+  saveButton: {
+    backgroundColor: '#208A7A',
+    padding: 12,
+    borderRadius: 8,
+  },
 });
