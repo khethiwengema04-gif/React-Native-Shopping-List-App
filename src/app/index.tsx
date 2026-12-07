@@ -293,3 +293,137 @@ const styles = StyleSheet.create({
     color: '#777',
     marginTop: 8,
   },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 20,
+  },
+  input: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 10,
+    padding: 13,
+    fontSize: 14,
+  },
+  quantityInput: {
+    width: 55,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 10,
+    padding: 13,
+    textAlign: 'center',
+  },
+  addButton: {
+    backgroundColor: '#208A7A',
+    padding: 13,
+    borderRadius: 10,
+  },
+  addButtonText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+  },
+  summary: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 15,
+  },
+  summaryText: {
+    color: '#555',
+    fontWeight: '600',
+  },
+  list: {
+    paddingBottom: 30,
+  },
+  itemCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    padding: 12,
+    borderRadius: 12,
+    marginBottom: 12,
+    gap: 8,
+  },
+  checkbox: {
+    width: 23,
+    height: 23,
+    borderWidth: 2,
+    borderColor: '#208A7A',
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checkedBox: {
+    backgroundColor: '#208A7A',
+  },
+  checkmark: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+  },
+  itemDetails: {
+    flex: 1,
+  },
+  itemName: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  purchasedText: {
+    textDecorationLine: 'line-through',
+    color: '#999',
+  },
+  quantity: {
+    color: '#888',
+    fontSize: 12,
+    marginTop: 4,
+  },
+  editButton: {
+    backgroundColor: '#E5A83B',
+    padding: 8,
+    borderRadius: 7,
+  },
+  deleteButton: {
+    backgroundColor: '#D9534F',
+    padding: 8,
+    borderRadius: 7,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    fontSize: 12,
+  },
+  emptyText: {
+    textAlign: 'center',
+    color: '#999',
+    marginTop: 50,
+    fontSize: 15,
+  },
+  modalBackground: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    padding: 25,
+  },
+  modalContainer: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 15,
+    padding: 22,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 20,
+    color: '#208A7A',
+  },
+  modalInput: {
+    backgroundColor: '#F4F7F6',
+    borderRadius: 10,
+    padding: 13,
+    marginBottom: 15,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: 10,
+  },
+
+});
