@@ -120,4 +120,3 @@ export default function HomeScreen() {
     );
   };
 
-// Display each shopping item
