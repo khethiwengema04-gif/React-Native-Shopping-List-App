@@ -67,4 +67,38 @@ export default function HomeScreen() {
     Alert.alert('Success', 'Item added to your shopping list!');
   };
 
-// Open the edit popup
+  // Open the edit popup
+  const handleEdit = (item: ShoppingItem) => {
+    setEditingItem(item);
+    setEditName(item.name);
+    setEditQuantity(item.quantity.toString());
+  };
+
+  // Save edited item
+  const handleSaveEdit = () => {
+    if (!editingItem) return;
+
+    if (!editName.trim()) {
+      Alert.alert('Error', 'Please enter an item name.');
+      return;
+    }
+
+    const amount = Number(editQuantity);
+
+    if (!Number.isInteger(amount) || amount < 1) {
+      Alert.alert('Error', 'Quantity must be a whole number greater than 0.');
+      return;
+    }
+
+    dispatch(editItem({
+      ...editingItem,
+      name: editName.trim(),
+      quantity: amount,
+    }));
+
+    setEditingItem(null);
+
+    Alert.alert('Success', 'Item updated successfully!');
+  };
+
+// Delete an item
