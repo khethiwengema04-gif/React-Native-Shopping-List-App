@@ -38,4 +38,33 @@ export default function HomeScreen() {
   const [editName, setEditName] = useState('');
   const [editQuantity, setEditQuantity] = useState('1');
 
-// Add a new shopping item
+  // Add a new shopping item
+  const handleAddItem = () => {
+    if (!itemName.trim()) {
+      Alert.alert('Error', 'Please enter an item name.');
+      return;
+    }
+
+    const amount = Number(quantity);
+
+    if (!Number.isInteger(amount) || amount < 1) {
+      Alert.alert('Error', 'Quantity must be a whole number greater than 0.');
+      return;
+    }
+
+    const newItem: ShoppingItem = {
+      id: Date.now().toString(),
+      name: itemName.trim(),
+      quantity: amount,
+      purchased: false,
+    };
+
+    dispatch(addItem(newItem));
+
+    setItemName('');
+    setQuantity('1');
+
+    Alert.alert('Success', 'Item added to your shopping list!');
+  };
+
+// Open the edit popup
