@@ -120,3 +120,52 @@ export default function HomeScreen() {
     );
   };
 
+  // Display each shopping item
+  const renderItem = ({ item }: { item: ShoppingItem }) => (
+    <View style={styles.itemCard}>
+      <TouchableOpacity
+        style={[
+          styles.checkbox,
+          item.purchased && styles.checkedBox,
+        ]}
+        onPress={() => dispatch(togglePurchased(item.id))}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: item.purchased }}
+        accessibilityLabel={`Mark ${item.name} as purchased`}
+      >
+        {item.purchased && (
+          <Text style={styles.checkmark}>✓</Text>
+        )}
+      </TouchableOpacity>
+
+      <View style={styles.itemDetails}>
+        <Text
+          style={[
+            styles.itemName,
+            item.purchased && styles.purchasedText,
+          ]}
+        >
+          {item.name}
+        </Text>
+
+        <Text style={styles.quantity}>
+          Quantity: {item.quantity}
+        </Text>
+      </View>
+
+      <TouchableOpacity
+        style={styles.editButton}
+        onPress={() => handleEdit(item)}
+      >
+        <Text style={styles.buttonText}>Edit</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.deleteButton}
+        onPress={() => handleDelete(item.id)}
+      >
+        <Text style={styles.buttonText}>Delete</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
